@@ -1,0 +1,104 @@
+\usepackage[a4paper,left=4.0cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=24pt]{geometry}
+\usepackage{setspace}
+
+% Prevent hyphenation of section headings
+\usepackage[raggedright]{titlesec}
+
+\usepackage[scr=rsfs]{mathalpha}% maths fonts
+
+% Bibliography style
+\usepackage[sort&compress,comma,numbers]{natbib}
+\bibliographystyle{apsrev4-1}
+\usepackage{doi}
+
+% List of figures (tables) spacing
+\usepackage[titles,subfigure]{tocloft}
+\cftsetindents{figure}{0em}{3em}
+\cftsetindents{table}{0em}{3em}
+
+%Chapter styling
+\usepackage[T1]{fontenc}
+
+%Table formatting
+\usepackage{booktabs} %For table lines, borders and padding
+\usepackage{makecell} %For multi-line table headers
+\usepackage{pgfplotstable}% For auto-tabular construction from data files
+
+% pgfplotstable settings
+\pgfplotstableset{% global config
+    empty cells with={--}, % replace empty cells with '--'
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+    header=true
+}
+
+% Custom font size definitions
+\newcommand{\fontheader}{\fontsize{10}{10}\selectfont}
+
+% Headers and footers
+\usepackage{fancyhdr}
+\newcommand{\customheaderfont}{\fontsize{8}{8}\selectfont}
+\cfoot{}
+\pagestyle{fancy}
+\fancyhead[LH]{\fontheader \slshape\nouppercase{\textup{\thepage}}}
+\fancyhead[LOH]{\fontheader \slshape\nouppercase{\textup{\leftmark}}}
+\fancyhead[RH]{\fontheader \slshape\nouppercase{\textup{\leftmark}}}
+\fancyhead[ROH]{\fontheader \slshape\nouppercase{\textup{\thepage}}}
+
+\usepackage[section]{placeins} % Keeps figures/floats within the section they are defined VERY NICE!
+
+\makeatletter
+\@ifundefined{DRAFTMODE}{%
+    \def\DRAFTMODE{0}
+}{}
+\makeatother
+
+
+\usepackage[capitalise]{cleveref} %Composite references with \cref
+\Crefname{figure}{Fig.}{Figs.}
+\Crefname{table}{Tbl.}{Tbls.}
+\newcommand\crefrangeconjunction{--}
+
+% Glossaries package for abbreviations
+\usepackage[acronym,nomain,section=chapter]{glossaries}
+\makeglossaries
+\input{preamble/acronyms.tex}
+\usepackage{glossary-longbooktabs}
+\setglossarystyle{longragged-booktabs}
+\renewcommand*{\glsdescwidth}{0.7\textwidth}
+\renewcommand*{\glspostdescription}{}
+\renewcommand*{\entryname}{Abbreviation}
+\renewcommand*{\descriptionname}{Description}
+\let\glossarysection\chapter
+
+% Adjust float caption spacing
+\usepackage[skip=8pt]{caption}
+\captionsetup[figure]{font=small}
+
+% For removing final chapter from final part
+\usepackage{bookmark}
+
+% Links package
+\usepackage{hyperref}
+\if\DRAFTMODE0
+\hypersetup
+{
+  linktoc=all,
+  colorlinks,
+  linkcolor={blue!100!black},
+  citecolor={blue!100!black},
+  urlcolor={blue!100!black},
+  pdfpagemode=UseNone,
+  pdfstartview=FitH,
+}
+\fi
+\if\DRAFTMODE1
+\hypersetup
+{
+  linktoc=none,
+  colorlinks,
+  linkcolor={blue!100!black},
+  citecolor={blue!100!black},
+  urlcolor={blue!100!black},
+}
+\fi

@@ -1,0 +1,44 @@
+%%% Custom commands/macros %%%
+% Put your own custom macros, commands, environments etc. in this file
+
+
+
+
+%qnote command for editor notes
+\definecolor{colQnote}{RGB}{255,69,0}
+\newcommand{\qnote}[1]{{\color{colQnote}\#NOTE: {#1}\noindent\#\noindent}}
+%toadd command indicates placeholder text in the template that should be substituted with your words
+\definecolor{colToAdd}{RGB}{0,160,0}
+\newcommand{\toadd}[1]{{\color{colToAdd}{#1}\noindent}}
+
+% Labels and links
+\let\oldeqref\eqref
+\newcommand{\eq}[1]{Eq.~\oldeqref{#1}}
+\newcommand{\eqs}[1]{Eqs.~\oldeqref{#1}}
+\newcommand{\cha}[1]{Ch.~\ref{#1}}
+\let\oldsec\sec
+\renewcommand{\sec}[1]{Sec.~\ref{#1}}
+\newcommand{\app}[1]{App.~\ref{#1}}
+
+
+% Custom environment with no text hyphenation
+\newenvironment{nohyphen}
+{\tolerance=1
+    \emergencystretch=\maxdimen
+    \hyphenpenalty=10000
+\hbadness=10000}
+{\par}
+
+% Custom command to insert signatures
+\newcommand{\signature}[3]{
+\begin{minipage}{5cm}
+        \begin{tikzpicture}
+        \node[anchor=south west,overlay] (image) at (0,#2 pt) {\includegraphics[height=#1 cm]{#3}};
+        \end{tikzpicture} 
+    ~\hrule \end{minipage}
+}
+
+% Blank footnote (no mark)
+\makeatletter
+\def\blfootnote{\gdef\@thefnmark{}\@footnotetext}
+\makeatother

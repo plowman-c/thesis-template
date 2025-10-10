@@ -1,0 +1,106 @@
+% AUTHOR:   Corey Thomas Plowman
+% DATE:     2025
+% PURPOSE:  Thesis template for PhD at Curtin University.
+
+
+%Setup
+\documentclass[a4paper,12pt,oneside]{book}% oneside or twoside, depends on printing preference
+
+%\usepackage[111-124]{pagesel}% uncomment to trim final PDF to selected page range
+\def\DRAFTMODE{0}% 0 for normal, 1 for draft mode
+
+
+% Packages and macros
+\input{./preamble/packages-general.tex}
+\input{./preamble/packages-styling.tex}
+\input{./preamble/figures.tex}
+\input{./preamble/commands.tex}
+
+\hyphenpenalty=100% can be used to allow or restrict hyphenating of words
+\hbadness=100
+
+\if\DRAFTMODE1%Adds draft watermark conditionally
+    \usepackage{background}
+    \backgroundsetup
+    {
+    contents=DRAFT,
+    placement=bottom,
+    color=gray,
+    opacity=0.5,
+    scale=2.0,
+    position={8,-13}
+    }
+\fi
+
+
+\begin{document}
+
+\if\DRAFTMODE0
+
+%Title
+\begin{titlepage}
+	\centering
+    {\fontsize{12}{12}\textbf{School of \toadd{school name} \\ \toadd{can be multiline}}\par}
+    \vspace{4.5cm}
+    {\fontsize{14}{14}\textbf{\toadd{Thesis Project Title}}\par}
+    \vspace{4.5cm}
+    {\fontsize{12}{12}\textbf{\toadd{First Middle Last}}\par}% Student name
+    {\fontsize{12}{12}\textbf{\toadd{XXXX-XXXX-XXXX-XXXX}}\par}% ORCID
+    \vspace{6cm}
+    {\fontsize{10}{10}
+        \textbf{This thesis is presented for the degree of} \par
+        \textbf{Doctor of Philosophy} \par \textbf{of} \par
+        \textbf{Curtin University}\par
+    }
+    \vspace{3cm}
+    {\fontsize{12}{12}\textbf{\toadd{Month YYYY}}}% Date of submission (e.g. November 2023)
+\end{titlepage}
+
+\fi
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%% Make page numbers start at 1 on title page %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\doublespacing
+
+\if\DRAFTMODE0
+\frontmatter
+\addcontentsline{toc}{chapter}{Frontmatter}
+\input{frontmatter/frontmatter.tex}
+\fi
+
+
+%Arabic page numbers main matter
+\cleardoublepage
+\mainmatter
+
+\if\DRAFTMODE1
+  \input{chapters/chapter1.tex}% Whatever chapter to single out in draft mode
+\else
+  \input{chapters/chapter1.tex}% duplicate this line and rename for as many chapters as required
+  %\input{chapters/chapter2.tex}
+  %\input{chapters/chapter3.tex} etc.
+
+  %Appendices
+  \phantomsection
+  \addcontentsline{toc}{part}{Appendices}
+  \appendix 
+  \input{chapters/appendices.tex}
+\fi
+
+\backmatter
+
+%Bibliography
+\newpage
+\bibliography{refs}
+\addcontentsline{toc}{chapter}{Bibliography}
+
+\vfill
+\noindent
+Every reasonable effort has been made to acknowledge the owners
+of copyright material. I would be pleased to hear from
+any copyright owner who has been omitted or incorrectly acknowledged.
+
+\end{document}

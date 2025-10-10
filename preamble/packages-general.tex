@@ -1,0 +1,42 @@
+\usepackage{graphicx}% Figures
+\usepackage{epstopdf}% If using Encapsulated PostScript images then this will convert them to PDF files for embedding
+\usepackage[version=4]{mhchem}% chemical formulae
+
+
+\usepackage{xcolor}% Colours
+\usepackage{listings}%Code snippets
+
+% Code snippet settings
+\lstset{
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=false,
+	tabsize=4,
+	numbers=none,
+	numberstyle=\tiny,
+	columns=flexible,
+	showstringspaces=false,
+	language=Fortran,
+	frame=lines,
+	captionpos=t,
+	keywordstyle=\color[rgb]{0,0,1},
+	commentstyle=\color[rgb]{0.133,0.545,0.133},
+	stringstyle=\color[rgb]{0.72,0.0,0.125},
+}
+
+
+
+
+%Maths and symbols
+\usepackage[shortlabels]{enumitem}% For labelling
+\usepackage{amsmath}% For math symbols and styling
+\usepackage{siunitx}% Good SI units and spacings
+\usepackage{amssymb}% Comprehensive maths symbols
+\usepackage{physics}% Useful stuff for maths in physics
+\usepackage{textcomp,gensymb}% Has \degree command
+\usepackage{bm}% Bold maths symbols, must be loaded after all maths packages
+
+\usepackage{subfig}% Multiple figures in one plot area
+
+
+%Diagrams (use these for creating figures in LaTeX with TIKZ and PGFplots)
+\usepackage{tikz}% base figure drawing library

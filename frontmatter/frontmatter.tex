@@ -1,0 +1,48 @@
+%Declaration
+\input{frontmatter/declaration.tex}
+
+%Abstract
+\input{frontmatter/summary.tex}
+
+%Acknowledgements
+\input{frontmatter/acknowledgements.tex}
+
+\input{frontmatter/country.tex} % between declaration and TOC
+
+%List of Publications
+\input{frontmatter/publications.tex}
+
+%Conference presentations
+\input{frontmatter/conferences.tex}
+
+\input{frontmatter/statement_of_contribution.tex}
+
+
+%Table of Contents
+{
+\hypersetup%TODO here and in packages
+{
+  linktoc=all,
+  linkcolor={black!100!black},
+  citecolor={blue!100!black},
+  urlcolor={blue!100!black},
+  %linkcolor={red!50!black},
+  %citecolor={green!50!black},
+  %urlcolor={blue!80!black},
+}
+\bgroup
+\hyphenpenalty=10000
+\hbadness=10000
+\tableofcontents
+\addcontentsline{toc}{section}{Contents}
+}
+
+%List of Figures
+\listoffigures
+\addcontentsline{toc}{section}{List of Figures}
+
+%List of Tables
+\listoftables
+\addcontentsline{toc}{section}{List of Tables}
+
+\egroup
